@@ -1,5 +1,5 @@
 import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonItem, IonMenu, IonMenuButton, IonMenuToggle, IonPage, IonRouterOutlet, IonSplitPane, IonTitle, IonToolbar } from "@ionic/react";
-import { homeOutline } from "ionicons/icons";
+import { homeOutline, personCircleOutline } from "ionicons/icons";
 import Home from "./Home";
 import { Redirect, Route } from "react-router";
 import { useRef } from "react";
@@ -8,7 +8,7 @@ import about from "./About";
 const Menu: React.FC = () => { 
     const path = [
         {name: "Home", url: "/app/Home", icon: homeOutline},
-        {name: "About", url: "/app/about", icon: homeOutline}
+        {name: "About", url: "/app/about", icon: personCircleOutline}
     ];
 
     const logout = useRef<HTMLIonButtonElement>(null);
