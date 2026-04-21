@@ -3,7 +3,7 @@ import { homeOutline } from "ionicons/icons";
 import Home from "./Home";
 import { Redirect, Route } from "react-router";
 import { useRef } from "react";
-
+import about from "./About";
 
 const Menu: React.FC = () => { 
     const path = [
@@ -46,6 +46,7 @@ const Menu: React.FC = () => {
                 </IonMenu>
             <IonRouterOutlet id="main">  
                 <Route  exact path="/app/Home" component={Home}/>
+                <Route  exact path="/app/About" component={about}/>
                 <Route  exact path="/app"> 
                     <Redirect to="/app/Home"/>
                 </Route>
