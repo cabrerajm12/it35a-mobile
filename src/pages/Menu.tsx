@@ -1,59 +1,60 @@
-import React from 'react';
-import { IonPage, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent, IonSplitPane, IonMenu, IonRouterOutlet, IonItem, IonIcon, IonMenuToggle, IonButton } from '@ionic/react';
-import { homeOutline, logOutOutline } from 'ionicons/icons';
-import { Route, Redirect } from 'react-router-dom';
-import Home from './Home';
+import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonItem, IonMenu, IonMenuButton, IonMenuToggle, IonPage, IonRouterOutlet, IonSplitPane, IonTitle, IonToolbar } from "@ionic/react";
+import { homeOutline } from "ionicons/icons";
+import Home from "./Home";
+import { Redirect, Route } from "react-router";
+import { useRef } from "react";
 
-const Menu: React.FC = () =>{
 
-  const path = [
-    {name: 'Home', url: '/app/home', icon: homeOutline}
-  ]
+const Menu: React.FC = () => { 
+    const path = [
+        {name: "Home", url: "/app/Home", icon: homeOutline},
+        {name: "About", url: "/app/about", icon: homeOutline}
+    ];
 
-  return(
-    <IonPage>
-      <IonSplitPane contentId="main">
+    const logout = useRef<HTMLIonButtonElement>(null);
 
-        <IonMenu contentId="main">
-          <IonHeader>
-            <IonToolbar> 
-              <IonTitle>
-                Menu
-              </IonTitle>
-            </IonToolbar>                    
-          </IonHeader>
+    const Logout = () => {
+        logout.current?.blur();
+    };
 
-          <IonContent>
-            {path.map((item, index) => (
-              <IonMenuToggle key={index}>
-                <IonItem routerLink={item.url} routerDirection="forward">
-                  <IonIcon icon={item.icon} slot="start"></IonIcon>
-                  {item.name}
-                </IonItem>
-              </IonMenuToggle>
-            ))}
+    return (
+        <IonPage>
+            <IonSplitPane contentId="main"> 
+                <IonMenu contentId="main">
+                    <IonHeader>
+                            <IonToolbar>
+                                <IonTitle>Menu</IonTitle>
+                            </IonToolbar>   
+                    </IonHeader>
+                    <IonContent>
 
-            <IonButton routerLink="/" routerDirection="back" expand="full">
-              <IonIcon icon={logOutOutline} slot="start"></IonIcon>
-              Logout
-            </IonButton>
+                        {path.map((item, index) => (
+                            <IonMenuToggle key={index}>
+                                <IonItem routerLink={item.url} routerDirection="none" onClick={(e) => (e.currentTarget as HTMLElement).blur()}>
+                                    <IonIcon icon={item.icon} slot="start"></IonIcon>
+                                    {item.name}
+                                </IonItem>
+                            </IonMenuToggle>
+                        ))}
 
-          </IonContent>
-        </IonMenu>
+                        <IonButton ref={logout} routerLink="/" routerDirection="back" expand="full" onClick={Logout}>
+                        <IonIcon icon={homeOutline} slot="start"></IonIcon>
+                            Logout
+                        </IonButton>
+                    </IonContent>
 
-        <IonRouterOutlet id="main">
-          {/* FIXED: lowercase "home" */}
-          <Route exact path="/app/home" component={Home} />
+                </IonMenu>
+            <IonRouterOutlet id="main">  
+                <Route  exact path="/app/Home" component={Home}/>
+                <Route  exact path="/app"> 
+                    <Redirect to="/app/Home"/>
+                </Route>
+            </IonRouterOutlet>  
 
-          <Route exact path="/app">
-            <Redirect to="/app/home" />
-          </Route>
-        </IonRouterOutlet>
+            </IonSplitPane>
+        </IonPage>
+    );
 
-      </IonSplitPane>
-    </IonPage>
-  );
-
-};
+}
 
 export default Menu;
