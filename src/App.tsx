@@ -47,8 +47,8 @@ const App: React.FC = () => (
 
         <Route exact path="/" component={Login}/>
         <Route path="/app" component={Menu} />
-        <Route exact path="/search" render={(props) => <Search key={props.location.search} {...props} />} />
-        <Route exact path="/feed" render={(props) => <Feed key={props.location.search}  />} />
+        <Route exact path="/search" component={Search} />
+        <Route exact path="/feed" component={Feed} />
 
       </IonRouterOutlet>
     </IonReactRouter>

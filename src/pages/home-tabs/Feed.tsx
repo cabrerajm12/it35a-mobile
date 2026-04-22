@@ -38,7 +38,7 @@ const Feed: React.FC = () => {
           <IonButtons slot="start">
             <IonMenuButton />
           </IonButtons>
-          <IonTitle>Feeds {GameName && `- ${GameName}`}</IonTitle>
+          <IonTitle>Feeds </IonTitle>
           
         </IonToolbar>
       </IonHeader>
