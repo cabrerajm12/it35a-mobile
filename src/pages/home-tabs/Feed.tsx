@@ -1,4 +1,5 @@
-import { IonButtons, IonContent, IonHeader, IonImg, IonItem, IonLabel, IonList, IonListHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from "@ionic/react";
+import { IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonImg, IonItem, IonLabel, IonList, IonListHeader, IonMenuButton, IonPage, IonRow, IonTitle, IonToolbar } from "@ionic/react";
+import { thumbsUpOutline, chatboxEllipsesOutline, shareOutline, downloadOutline } from "ionicons/icons";
 const Feed: React.FC = () => {
 
   const labels = [
@@ -23,15 +24,45 @@ const Feed: React.FC = () => {
 
 
       <IonContent className="ion-padding">
+                    <IonList inset={true}>
+                        {labels.map((item, index) => (
+                            <IonItem key={index}>
+                              <IonCard style={{ width: '100%' }}>
+                                <img
+                                  alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/card-media.png"/>
+                                <IonCardHeader>
+                                  <IonCardTitle>{item.name}</IonCardTitle>
+                                </IonCardHeader>
 
-        <IonList>
-          {labels.map((item, index) => (
-            <IonItem key={index}>
-              <IonLabel>{item.name}</IonLabel>
-            </IonItem>
-          ))}
-        </IonList>
-      </IonContent>
+                                <IonGrid>
+                                  <IonRow>
+                                    <IonCol>
+                                      <IonButton>
+                                        <IonIcon icon={thumbsUpOutline} />
+                                        <IonLabel>Like</IonLabel>
+                                      </IonButton>
+                                    </IonCol>
+                                    <IonCol>
+                                      <IonButton>
+                                        <IonIcon icon={chatboxEllipsesOutline} />
+                                        <IonLabel>Comment</IonLabel>
+                                      </IonButton>
+                                    </IonCol>
+                                    <IonCol>
+                                      <IonButton>
+                                        <IonIcon icon={shareOutline} />
+                                        <IonLabel>Share</IonLabel>
+                                      </IonButton>
+                                    </IonCol>
+                                  </IonRow>
+                                </IonGrid>
+                              </IonCard>
+                            </IonItem>
+                          ))}
+
+                
+                    </IonList>
+            </IonContent>
 
     </IonPage>
   );
