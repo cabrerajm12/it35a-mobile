@@ -6,16 +6,11 @@ import { useState } from "react";
 const Search: React.FC = () => {
 
   const data = [
-    'Amsterdam',
-    'Buenos Aires',
-    'Cairo',
-    'Geneva',
-    'Hong Kong',
-    'Istanbul',
-    'London',
-    'Madrid',
-    'New York',
-    'Panama City',
+    'Pokémon Yellow',
+    'Mega Man X',
+    'The Legend of Zelda',
+    'Pac-Man',
+    'Super Mario World'
   ];
 
   const [results, setResults] = useState<string[]>([...data]);
