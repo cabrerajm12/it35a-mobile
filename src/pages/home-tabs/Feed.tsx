@@ -1,6 +1,10 @@
 import { IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonImg, IonItem, IonLabel, IonList, IonListHeader, IonMenuButton, IonPage, IonRow, IonTitle, IonToolbar } from "@ionic/react";
 import { thumbsUpOutline, chatboxEllipsesOutline, shareOutline, downloadOutline } from "ionicons/icons";
+import { useLocation } from "react-router-dom";
+import { useMemo } from "react";
+
 const Feed: React.FC = () => {
+  const location = useLocation();
 
   const labels = [
     { name: 'Pokémon Yellow' },
@@ -9,6 +13,15 @@ const Feed: React.FC = () => {
     { name: 'Pac-Man' },
     { name: 'Super Mario World' },
   ];
+
+  const selectedGame = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get('game');
+  }, [location.search]);
+
+  const displayedLabels = selectedGame
+    ? labels.filter(label => label.name === selectedGame)
+    : labels;
  
   return (
     <IonPage>
@@ -18,14 +31,14 @@ const Feed: React.FC = () => {
           <IonButtons slot="start">
             <IonMenuButton />
           </IonButtons>
-          <IonTitle>Feeds</IonTitle>
+          <IonTitle>Feeds {selectedGame && `- ${selectedGame}`}</IonTitle>
         </IonToolbar>
       </IonHeader>
 
 
       <IonContent className="ion-padding">
                     <IonList inset={true}>
-                        {labels.map((item, index) => (
+                        {displayedLabels.map((item, index) => (
                             <IonItem key={index}>
                               <IonCard style={{ width: '100%' }}>
                                 <img
