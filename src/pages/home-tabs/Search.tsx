@@ -1,9 +1,9 @@
-import {
-  IonButtons, IonContent, IonHeader, IonItem, IonList, IonMenuButton, IonPage, IonSearchbar, IonTitle, IonToolbar
-} from "@ionic/react";
+import {IonButtons, IonContent, IonHeader, IonItem, IonList, IonMenuButton, IonPage, IonSearchbar, IonTitle, IonToolbar } from "@ionic/react";
 import { useState } from "react";
+import { useHistory } from "react-router-dom";
 
 const Search: React.FC = () => {
+  const history = useHistory();
 
   const data = [
     'Pokémon Yellow',
@@ -13,19 +13,30 @@ const Search: React.FC = () => {
     'Super Mario World'
   ];
 
-  const [results, setResults] = useState<string[]>([...data]);
+  const [results, setResults] = useState<string[]>([]);
 
   const handleInput = (event: CustomEvent) => {
     const query = (event.detail.value || '').toLowerCase();
-
+    if (query.trim() === '') {
+      setResults([]);
+      return;
+    }
     setResults(
       data.filter((d) => d.toLowerCase().includes(query))
+      
     );
+  };
+  const handleGameClick = (gameName: string) => {
+    const activeElement = document.activeElement as HTMLElement;
+    if (activeElement) {
+      activeElement.blur();
+    }
+    
+    history.push(`/feed?game=${encodeURIComponent(gameName)}`);
   };
 
   return (
     <IonPage>
-
       <IonHeader>
         <IonToolbar>
           <IonButtons slot="start">
@@ -35,19 +46,19 @@ const Search: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
-
-        <IonSearchbar debounce={1000}  onIonInput={handleInput} />
-
+        <IonSearchbar debounce={0} onIonInput={handleInput} />
         <IonList>
           {results.map((result, index) => (
-            <IonItem key={index}>
+            <IonItem 
+              key={result}
+              button
+              onClick={() => handleGameClick(result)}
+            >
               {result}
             </IonItem>
           ))}
         </IonList>
-
       </IonContent>
-
     </IonPage>
   );
 };

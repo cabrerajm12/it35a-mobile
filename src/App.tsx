@@ -34,6 +34,8 @@ import '@ionic/react/css/palettes/dark.system.css';
 import './theme/variables.css';
 import Login from './pages/Login';
 import Menu from './pages/Menu';
+import Search from './pages/home-tabs/Search';
+import Feed from './pages/home-tabs/Feed';
 
 
 setupIonicReact();
@@ -43,8 +45,10 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonRouterOutlet>
 
-  <Route exact path="/" component={Login}/>
-  <Route path="/app" component={Menu} />
+        <Route exact path="/" component={Login}/>
+        <Route path="/app" component={Menu} />
+        <Route exact path="/search" render={(props) => <Search key={props.location.search} {...props} />} />
+        <Route exact path="/feed" render={(props) => <Feed key={props.location.search}  />} />
 
       </IonRouterOutlet>
     </IonReactRouter>
